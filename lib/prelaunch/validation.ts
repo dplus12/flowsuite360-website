@@ -1,5 +1,4 @@
 import type { PrelaunchProduct, QuestionnaireField } from "./config";
-import { getQuestionnaireFields } from "./config";
 import { cleanText, sourceFrom } from "./security";
 
 export type SubmittedPayload = {
@@ -40,7 +39,12 @@ export function validateProspectPayload(product: PrelaunchProduct, payload: Subm
   }
   const input = payload.answers as Record<string, unknown>;
   const answers: Record<string, string | number | boolean | string[]> = {};
-  for (const field of getQuestionnaireFields(product)) {
+  const submissionType = payload.type === "preinscription" ? "preinscription" : "questionnaire";
+  const steps = submissionType === "preinscription"
+    ? [product.questionnaire.steps[0], product.questionnaire.steps[2]]
+    : product.questionnaire.steps;
+  const fields = steps.flatMap((step) => step.fields as QuestionnaireField[]);
+  for (const field of fields) {
     const value = normalizeField(field, input[field.id]);
     const empty = value === "" || value === false || (Array.isArray(value) && value.length === 0);
     if (field.required && empty) throw new Error(`REQUIRED_${field.id}`);
@@ -51,6 +55,6 @@ export function validateProspectPayload(product: PrelaunchProduct, payload: Subm
     answers,
     source: sourceFrom(payload.source),
     sourceDetail: cleanText(payload.sourceDetail, 120),
-    type: payload.type === "preinscription" ? "preinscription" : "questionnaire"
+    type: submissionType
   } as const;
 }
