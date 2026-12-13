@@ -1,5 +1,6 @@
-import { get, list, put } from "@vercel/blob";
-import type { AnalyticsRecord, ProspectRecord } from "./models";
+import { del, get, list, put } from "@vercel/blob";
+import type { AdminAuditRecord, AnalyticsRecord, ProspectRecord, SecurityAttemptRecord } from "./models";
+import { recordId } from "./security";
 
 const root = "fs360-prelaunch-v1";
 
@@ -75,4 +76,44 @@ export async function saveAnalytics(record: AnalyticsRecord) {
 
 export function listAnalytics(productSlug: string) {
   return listJson<AnalyticsRecord>(`${root}/${productSlug}/events/`);
+}
+
+export async function checkRateLimit(input: {
+  productSlug: string;
+  scope: "prospect_submit" | "admin_login";
+  fingerprint: string;
+  maxAttempts: number;
+  windowMs: number;
+}) {
+  const prefix = `${root}/${input.productSlug}/security/${input.scope}/${input.fingerprint}/`;
+  const cutoff = Date.now() - input.windowMs;
+  const attempts = await listJson<SecurityAttemptRecord>(prefix);
+  if (attempts.filter((attempt) => Date.parse(attempt.createdAt) >= cutoff).length >= input.maxAttempts) return false;
+  const attempt: SecurityAttemptRecord = { id: recordId("attempt"), createdAt: new Date().toISOString() };
+  await put(`${prefix}${attempt.id}.json`, JSON.stringify(attempt), {
+    access: "private",
+    contentType: "application/json",
+    addRandomSuffix: false,
+    allowOverwrite: false
+  });
+  return true;
+}
+
+export async function deleteProspect(record: ProspectRecord) {
+  assertBlobConfigured();
+  const audit: AdminAuditRecord = {
+    id: recordId("audit"),
+    productSlug: record.productSlug,
+    prospectId: record.id,
+    action: "delete",
+    createdAt: new Date().toISOString(),
+    actor: "admin_session"
+  };
+  await put(`${root}/${record.productSlug}/admin-audit/${audit.id}.json`, JSON.stringify(audit), {
+    access: "private",
+    contentType: "application/json",
+    addRandomSuffix: false,
+    allowOverwrite: false
+  });
+  await del(`${root}/${record.productSlug}/prospects/${record.id}.json`);
 }

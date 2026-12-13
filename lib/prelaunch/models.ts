@@ -4,7 +4,8 @@ export const prospectStatuses = [
   "contacte",
   "qualifie",
   "partenaire_pilote",
-  "non_retenu"
+  "non_retenu",
+  "archive"
 ] as const;
 
 export type ProspectStatus = (typeof prospectStatuses)[number];
@@ -41,4 +42,18 @@ export type AnalyticsRecord = {
   createdAt: string;
   sessionId: string;
   source: PrelaunchSource;
+};
+
+export type SecurityAttemptRecord = {
+  id: string;
+  createdAt: string;
+};
+
+export type AdminAuditRecord = {
+  id: string;
+  productSlug: string;
+  prospectId: string;
+  action: "delete";
+  createdAt: string;
+  actor: "admin_session";
 };

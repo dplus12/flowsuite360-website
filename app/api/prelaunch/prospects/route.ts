@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { getPrelaunchProduct } from "@/lib/prelaunch/config";
 import type { ProspectRecord } from "@/lib/prelaunch/models";
-import { hmac, recordId } from "@/lib/prelaunch/security";
-import { listProspects, saveProspect } from "@/lib/prelaunch/storage";
+import { hmac, recordId, requestFingerprint } from "@/lib/prelaunch/security";
+import { checkRateLimit, listProspects, saveProspect } from "@/lib/prelaunch/storage";
 import { validateProspectPayload, type SubmittedPayload } from "@/lib/prelaunch/validation";
 
 export const runtime = "nodejs";
@@ -19,6 +19,16 @@ export async function POST(request: Request) {
     const product = getPrelaunchProduct(productSlug);
     if (!product || product.status !== "active") {
       return NextResponse.json({ error: "Programme indisponible" }, { status: 404 });
+    }
+    const allowed = await checkRateLimit({
+      productSlug,
+      scope: "prospect_submit",
+      fingerprint: requestFingerprint(request, "prospect_submit"),
+      maxAttempts: 8,
+      windowMs: 60 * 60 * 1000
+    });
+    if (!allowed) {
+      return NextResponse.json({ error: "Trop de tentatives. Réessayez plus tard." }, { status: 429, headers: { "Retry-After": "3600" } });
     }
     const validated = validateProspectPayload(product, payload);
     const contact = String(validated.answers.contact ?? "");

@@ -11,7 +11,14 @@ function csvCell(value: unknown) {
 export async function GET(request: Request) {
   if (!isAdminRequest()) return new Response("Accès refusé", { status: 401 });
   const productSlug = new URL(request.url).searchParams.get("product") ?? "cargoconnect360";
+  const format = new URL(request.url).searchParams.get("format") ?? "csv";
   const prospects = await listProspects(productSlug);
+  if (format === "json") {
+    return Response.json(
+      { schemaVersion: "fs360-prelaunch-crmflow-v1", productSlug, exportedAt: new Date().toISOString(), target: "CRMFlow", prospects },
+      { headers: { "Content-Disposition": `attachment; filename="${productSlug}-crmflow-migration.json"`, "Cache-Control": "private, no-store" } }
+    );
+  }
   const headers = ["id", "date", "type", "statut", "source", "entreprise", "contact", "coordonnees", "ville", "pays", "modes", "forfait", "clients_potentiels", "affecte_a", "observations"];
   const rows = prospects.map((item) => [
     item.id,

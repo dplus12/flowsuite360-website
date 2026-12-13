@@ -30,3 +30,15 @@ export function sourceFrom(value: unknown): PrelaunchSource {
   const allowed: PrelaunchSource[] = ["facebook", "messenger", "whatsapp", "affilie", "autre", "direct"];
   return typeof value === "string" && allowed.includes(value as PrelaunchSource) ? (value as PrelaunchSource) : "direct";
 }
+
+export function requestFingerprint(request: Request, scope: string) {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const userAgent = request.headers.get("user-agent")?.slice(0, 240) ?? "unknown";
+  return hmac(`${scope}|${forwarded}|${userAgent}`);
+}
+
+export function isSameOriginRequest(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  return origin === new URL(request.url).origin;
+}
