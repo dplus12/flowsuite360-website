@@ -3,6 +3,8 @@ node_modules
 out
 dist
 *.log
+*.tsbuildinfo
+public/prelaunch/cargoconnect360/assets/*.png
 .env
 .env.local
 .env.*.local

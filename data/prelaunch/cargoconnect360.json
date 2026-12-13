@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "slug": "cargoconnect360",
+  "name": "CargoConnect360",
+  "companionName": "CargoFlow360",
+  "status": "active",
+  "stageLabel": "Projet en préparation",
+  "startsAt": "2026-12-13T00:00:00.000Z",
+  "endsAt": "2027-02-28T23:59:59.000Z",
+  "identity": {
+    "eyebrow": "Programme partenaires pilotes",
+    "tagline": "Moins d’appels. Plus de visibilité.",
+    "description": "Un futur outil de communication et de suivi conçu pour les entreprises de transport, leurs agences, leurs dépôts partenaires et leurs clients.",
+    "colors": { "navy": "#082c50", "blue": "#006cd9", "green": "#14843b", "orange": "#d97706" },
+    "favicon": "/branding/flowsuite360/icon.png",
+    "logoBoard": "/prelaunch/cargoconnect360/assets/logos.webp",
+    "heroImage": "/prelaunch/cargoconnect360/assets/hero.webp",
+    "dashboardImage": "/prelaunch/cargoconnect360/assets/dashboard.webp"
+  },
+  "assets": {
+    "prototype": "/prelaunch/cargoconnect360/CargoConnect360_Prototype_interactif.html",
+    "offerPdf": "/prelaunch/cargoconnect360/CargoConnect360_Offre_Pilote_3_pages.pdf"
+  },
+  "commercial": {
+    "authority": "EOS",
+    "snapshotStatus": "preview_reference_pending_eos_runtime_connection",
+    "currency": "USD",
+    "plans": [
+      { "code": "essential", "nameFr": "Essentiel", "nameEn": "Essentials", "monthlyUsd": 5, "employees": 2, "agencies": 1, "collectionPoints": 1, "messagesMonthly": 1000 },
+      { "code": "pro", "nameFr": "Pro", "nameEn": "Pro", "monthlyUsd": 15, "employees": 5, "agencies": 2, "collectionPoints": 2, "messagesMonthly": 5000 },
+      { "code": "plus", "nameFr": "Plus", "nameEn": "Plus", "monthlyUsd": 29, "employees": 10, "agencies": 3, "collectionPoints": 3, "messagesMonthly": 20000 },
+      { "code": "enterprise", "nameFr": "Entreprise", "nameEn": "Enterprise", "monthlyUsd": 59, "employees": 15, "agencies": 5, "collectionPoints": 5, "messagesMonthly": 75000 }
+    ],
+    "activationAnnualUsd": 1,
+    "cargoFlowIndividualMonthlyUsd": 0,
+    "futureShipmentFeeUsd": 0.25,
+    "futureShipmentFeeEnabled": false,
+    "futureQuotaDoublingEnabled": false,
+    "paymentBeforeAvailabilityEnabled": false,
+    "pilot": {
+      "freeDaysAfterAvailability": 30,
+      "includes": ["Configuration initiale", "Importation des données existantes", "Formation initiale", "Assistance au démarrage"]
+    }
+  },
+  "features": [
+    { "title": "Réception et preuves", "text": "Client, colis, photos, dimensions, poids, CBM et tarif déclaratif." },
+    { "title": "Expéditions et coordination", "text": "Conteneur, lot aérien, camion ou bateau avec mises à jour groupées." },
+    { "title": "Communication", "text": "Départs, retards, disponibilité, messages ouverts et relances simulées." },
+    { "title": "Remise et rapports", "text": "Retrait horodaté, règlements déclarés, recherche, filtres et export." }
+  ],
+  "questionnaire": {
+    "version": 1,
+    "steps": [
+      {
+        "id": "company",
+        "title": "Votre entreprise",
+        "fields": [
+          { "id": "companyName", "label": "Nom de l’entreprise", "type": "text", "required": true, "maxLength": 120 },
+          { "id": "contactName", "label": "Nom du contact professionnel", "type": "text", "required": true, "maxLength": 120 },
+          { "id": "contact", "label": "Téléphone professionnel ou email", "type": "text", "required": true, "maxLength": 160 },
+          { "id": "city", "label": "Ville", "type": "text", "required": true, "maxLength": 100 },
+          { "id": "country", "label": "Pays", "type": "text", "required": true, "maxLength": 100 },
+          { "id": "role", "label": "Votre fonction", "type": "select", "options": ["Propriétaire / Direction", "Responsable d’agence", "Responsable des opérations", "Autre"] }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Vos opérations",
+        "fields": [
+          { "id": "transportModes", "label": "Modes de transport", "type": "multiselect", "options": ["Maritime", "Aérien", "Routier", "Fluvial"], "required": true },
+          { "id": "agencies", "label": "Agences commerciales", "type": "select", "options": ["1", "2–3", "4–5", "6 ou plus"] },
+          { "id": "collectionPoints", "label": "Dépôts / points de collecte", "type": "select", "options": ["0", "1–2", "3–5", "6 ou plus"] },
+          { "id": "employees", "label": "Employés concernés", "type": "select", "options": ["1–2", "3–5", "6–10", "11–15", "16 ou plus"] },
+          { "id": "annualClients", "label": "Clients différents par an", "type": "select", "options": ["Moins de 100", "100–499", "500–1 999", "2 000–9 999", "10 000 ou plus"] },
+          { "id": "currentTools", "label": "Outils utilisés aujourd’hui", "type": "multiselect", "options": ["Cahiers / registres", "Excel", "WhatsApp / Messenger", "Logiciel métier", "Autre"] },
+          { "id": "dailyRequests", "label": "Demandes de suivi par jour", "type": "select", "options": ["0–10", "11–30", "31–100", "Plus de 100", "Non mesuré"] }
+        ]
+      },
+      {
+        "id": "interest",
+        "title": "Votre intérêt",
+        "fields": [
+          { "id": "priorities", "label": "Fonctions les plus utiles", "type": "multiselect", "options": ["Réception et photos", "Dimensions / CBM / tarifs", "Suivi individuel multi-agences", "Mises à jour groupées", "Communications", "Retrait et fonctionnement hors ligne", "Rapports et filtres"] },
+          { "id": "plannedPlan", "label": "Forfait envisagé", "type": "select", "options": ["Essentiel", "Pro", "Plus", "Entreprise", "À discuter", "Aucun"] },
+          { "id": "potentialCargoFlowClients", "label": "Nombre potentiel de clients CargoFlow360", "type": "number", "min": 0, "max": 10000000 },
+          { "id": "pilotInterest", "label": "Souhaitez-vous participer au pilote ?", "type": "select", "required": true, "options": ["Oui, je souhaite être recontacté", "Peut-être, je souhaite plus d’informations", "Non pour le moment"] },
+          { "id": "notes", "label": "Remarques", "type": "textarea", "maxLength": 1500 },
+          { "id": "consent", "label": "J’accepte que FlowSuite360 me contacte au sujet de ce projet.", "type": "consent", "required": true }
+        ]
+      }
+    ]
+  }
+}

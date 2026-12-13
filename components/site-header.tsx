@@ -9,6 +9,7 @@ import { GradientButton } from "./gradient-button";
 const navItems = [
   { href: "/modules", label: "Modules" },
   { href: "/modules/smartpos", label: "SmartPOS" },
+  { href: "/pilote", label: "Produits en préparation" },
   { href: "/contact", label: "Contact" }
 ];
 
