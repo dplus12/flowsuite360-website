@@ -36,6 +36,7 @@ export async function GET(request: Request) {
         actualRevenueUsd: 0
       },
       prospects: prospects.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+      events: events.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
       integrations: {
         EOS: product.commercial.snapshotStatus,
         Kernel: "not_connected_preview",

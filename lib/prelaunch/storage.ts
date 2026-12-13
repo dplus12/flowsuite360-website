@@ -46,22 +46,28 @@ export async function saveProspect(record: ProspectRecord) {
 
 export async function updateProspect(record: ProspectRecord) {
   assertBlobConfigured();
-  const pathname = `${root}/${record.productSlug}/prospects/${record.id}.json`;
+  const pathname = `${root}/${record.productSlug}/prospects/${record.id}--${Date.now()}.json`;
   await put(pathname, JSON.stringify(record), {
     access: "private",
     contentType: "application/json",
     addRandomSuffix: false,
-    allowOverwrite: true
+    allowOverwrite: false
   });
   return record;
 }
 
-export function getProspect(productSlug: string, id: string) {
-  return readJson<ProspectRecord>(`${root}/${productSlug}/prospects/${id}.json`);
+export async function getProspect(productSlug: string, id: string) {
+  return (await listProspects(productSlug)).find((record) => record.id === id) ?? null;
 }
 
-export function listProspects(productSlug: string) {
-  return listJson<ProspectRecord>(`${root}/${productSlug}/prospects/`);
+export async function listProspects(productSlug: string) {
+  const revisions = await listJson<ProspectRecord>(`${root}/${productSlug}/prospects/`);
+  const latest = new Map<string, ProspectRecord>();
+  for (const record of revisions) {
+    const current = latest.get(record.id);
+    if (!current || Date.parse(record.updatedAt) > Date.parse(current.updatedAt)) latest.set(record.id, record);
+  }
+  return Array.from(latest.values());
 }
 
 export async function saveAnalytics(record: AnalyticsRecord) {
@@ -115,5 +121,6 @@ export async function deleteProspect(record: ProspectRecord) {
     addRandomSuffix: false,
     allowOverwrite: false
   });
-  await del(`${root}/${record.productSlug}/prospects/${record.id}.json`);
+  const page = await list({ prefix: `${root}/${record.productSlug}/prospects/${record.id}` });
+  if (page.blobs.length) await del(page.blobs.map((blob) => blob.url));
 }
