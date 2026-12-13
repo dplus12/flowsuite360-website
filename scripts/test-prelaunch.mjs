@@ -60,5 +60,8 @@ const storage = readFileSync(resolve(root, "lib/prelaunch/storage.ts"), "utf8");
 assert.match(storage, /access: "private"/);
 assert.match(storage, /admin-audit/);
 assert.match(storage, /checkRateLimit/);
+const validation = readFileSync(resolve(root, "lib/prelaunch/validation.ts"), "utf8");
+assert.match(validation, /submissionType === "preinscription"/);
+assert.match(validation, /product\.questionnaire\.steps\[0\].*product\.questionnaire\.steps\[2\]/s);
 
 console.log("PRELAUNCH_CONTRACT_TESTS_PASS");
