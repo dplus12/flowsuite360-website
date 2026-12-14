@@ -33,13 +33,33 @@ for (const route of [
 
 const prototype = readFileSync(resolve(root, "public", config.assets.prototype.slice(1)), "utf8");
 assert.match(prototype, /données fictives/i);
-assert.match(prototype, /Aucun message, paiement, compte ou opération réelle/i);
+assert.match(prototype, /CargoConnect360 — Démonstration entreprise/i);
 assert.doesNotMatch(prototype, /fetch\s*\(/i);
 assert.doesNotMatch(prototype, /XMLHttpRequest/i);
 assert.doesNotMatch(prototype, /supabase|stripe|paypal/i);
 assert.match(prototype, /CBM/);
 assert.match(prototype, /CargoFlow360/);
 assert.match(prototype, /exportReport/);
+assert.match(prototype, /const modules=\[\['home','⌂','Accueil'\],\['receive','＋','Enregistrement colis'\],\['groups','▤','Expéditions'\],\['parcels','□','Colis'\],\['clients','♙','Clients'\],\['messages','✉','Communication'\],\['reports','▥','Rapports'\],\['settings','⚙','Gestion agence'\]\]/);
+assert.doesNotMatch(prototype, /Administration Centrale|NotifyFlow/i);
+assert.doesNotMatch(prototype, /\['cashier'|\['caissier'/i);
+assert.match(prototype, /function switchAgency\(/);
+assert.match(prototype, /function switchRole\(/);
+assert.match(prototype, /roles:\{Responsable:/);
+assert.match(prototype, /1\. Identifier le client/);
+assert.match(prototype, /2\. Enregistrer le colis/);
+assert.match(prototype, /3\. Affecter à un groupe/);
+assert.match(prototype, /4\. Préparer l’expédition/);
+assert.match(prototype, /function parcelDetail\(/);
+assert.match(prototype, /function recordPay\(/);
+assert.match(prototype, /function renew\(/);
+assert.match(prototype, /Messages individuels et groupés, consommation et relances/);
+assert.match(prototype, /function messageDetail\(/);
+assert.match(prototype, /function reportData\(/);
+assert.match(prototype, /function viewClient\(/);
+assert.match(prototype, /function saveAgency\(/);
+assert.match(prototype, /function saveStaff\(/);
+assert.match(prototype, /function saveRole\(/);
 
 const publicApi = readFileSync(resolve(root, "app/api/prelaunch/prospects/route.ts"), "utf8");
 assert.match(publicApi, /validateProspectPayload/);
